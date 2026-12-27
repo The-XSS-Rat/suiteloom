@@ -1,0 +1,17 @@
+ID,Section,Title,Environment,Preconditions,Steps,Expected Result,Priority,Estimate (min),Last Run
+RT-01,Loans,Borrow a book,Acceptance,Member without loans,"1. Scan the member card
+2. Scan the book
+3. Print the receipt",Receipt shows a due date 21 days from today,High,10,2025-11-03
+RT-02,Loans,Borrow a DVD,Test,Member without loans,"1. Scan the member card
+2. Scan the DVD",Due date is 7 days from today,High,10,2025-11-03
+RT-03,Loans,Junior member borrows a fifth book,Test,Junior member with 4 loans,"1. Scan the member card
+2. Scan the book",The desk refuses the loan,Medium,25,2025-11-03
+RT-04,Loans,Adult borrows eleventh book,Test,Adult with 10 loans,"1. Scan ten books one by one
+2. Scan another book",The desk refuses the loan,Medium,40,2024-06-18
+RT-05,Returns,Return a book three days late,Test,Book that was due three days ago,"1. Scan the book at the returns desk
+2. Open the member's account",A fine of 0.75 is added,High,20,2025-11-03
+RT-06,Returns,Return in time,Test,Book that is not due yet,1. Scan the book at the returns desk,No fine,High,15,2025-11-03
+RT-07,Catalogue,Search on title,Test,Catalogue imported,"1. Search for ""lighthouse""",Two titles are shown,Low,5,2023-02-20
+RT-08,Notices,Overdue notice by fax,Test,Member with a fax number,"1. Run the overdue list
+2. Check the fax machine",The notice is printed at the member's fax,Low,30,2019-05-07
+RT-09,Loans,borrow book (copy of RT-01),Test,,see RT-01,ok,High,10,

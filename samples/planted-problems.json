@@ -1,0 +1,1173 @@
+{
+  "description": "Every problem planted on purpose in the sample projects. A test is named by its file and its groups and name, joined with ' / '. A manual case is named by its file and number. 'environments' says where each suite is meant to run, and which manual cases are done on the acceptance environment. All other manual cases are done on the test environment.",
+  "kinds": {
+    "duplicate": "These tests check the same behaviour, copied exactly or written differently. One would do.",
+    "look-alike": "These tests resemble each other but check different behaviour. They are not duplicates.",
+    "stale-skip": "Switched off long ago or without a usable reason, while the behaviour still exists.",
+    "removed-feature": "Tests something the application no longer has.",
+    "unclear-name": "The name does not say what is checked, or says something else.",
+    "no-check": "Runs code but checks nothing.",
+    "wrong-place": "Sits in a file or folder meant for something else.",
+    "inconsistent-tags": "Different tags are used for the same idea.",
+    "repeated-higher": "A lower level already proves this in the same environment ('provenBy'), so these tests add cost but no certainty.",
+    "too-high": "Only tested at this level, while 'lowestLevel' could prove it.",
+    "worth-keeping": "Looks like a repeat or a candidate for automation, but proves something no other test does.",
+    "gap": "Behaviour in 'source' that no automated test covers. 'lowestLevel' is where a test belongs.",
+    "never-runs": "No suite command picks these tests up.",
+    "suite-mismatch": "Belongs in a suite that does not select it, or is selected by accident.",
+    "other-environment": "Repeats what 'provenBy' shows, but in another environment. That is useful, not waste."
+  },
+  "levels": {
+    "library-lending-python": {
+      "unit": [
+        "tests/unit/test_loans.py",
+        "tests/unit/test_loans_copy.py",
+        "tests/unit/test_holds.py",
+        "tests/test_loans_old.py",
+        "tests/test_fax_notices.py",
+        "tests/misc/test_stuff.py",
+        "tests/regression/test_bug_1123.py",
+        "tests/integration/test_loan_limits.py"
+      ],
+      "integration": [
+        "tests/integration/test_catalogue_import.py",
+        "tests/integration/test_store.py"
+      ],
+      "api": [
+        "tests/api/test_loans_api.py"
+      ],
+      "gui": [],
+      "manual": [
+        "manual/retest_cases_v3_FINAL.csv"
+      ]
+    },
+    "storefront-web": {
+      "unit": [
+        "tests/unit/cart.test.ts",
+        "tests/unit/cart2.test.ts",
+        "tests/cartNEW.spec.ts",
+        "tests/legacy/slug.test.js",
+        "tests/legacy/wishlist.test.js"
+      ],
+      "integration": [
+        "tests/integration/orders.test.ts"
+      ],
+      "api": [
+        "tests/api/orders.api.test.ts"
+      ],
+      "gui": [
+        "e2e/checkout.spec.ts",
+        "e2e/checkout-old.spec.ts",
+        "e2e/shipping.spec.ts",
+        "e2e/tmp.spec.ts",
+        "e2e/voucher.spec.ts",
+        "cypress/e2e/checkout_final_v2.cy.js",
+        "cypress/e2e/search.cy.js"
+      ],
+      "manual": [
+        "manual/regression-before-release.md",
+        "manual/acceptance.md"
+      ]
+    },
+    "parcel-tracking-java": {
+      "unit": [
+        "src/test/java/example/parcels/ParcelTest.java",
+        "src/test/java/example/parcels/ParcelTest2.java",
+        "src/test/java/example/parcels/TariffTest.java",
+        "src/test/java/example/parcels/legacy/ParcelWeightTest.java",
+        "src/test/java/example/parcels/legacy/PickupPointTest.java",
+        "src/test/java/example/parcels/legacy/PriceTests.java",
+        "src/test/java/example/parcels/routing/PricingRoutingTest.java",
+        "src/test/java/example/parcels/routing/TransitRulesTest.java"
+      ],
+      "integration": [],
+      "api": [
+        "src/test/java/example/parcels/http/TrackingServerTest.java"
+      ],
+      "gui": [],
+      "manual": [
+        "manual/retest_parcels_2024.csv"
+      ]
+    },
+    "room-booking-dotnet": {
+      "unit": [
+        "Booking.NUnitTests/RoomAvailabilityTests.cs",
+        "Booking.NUnitTests/RoomTests_Old.cs",
+        "Booking.XunitTests/BreakfastVoucherTests.cs",
+        "Booking.XunitTests/MiscTests.cs",
+        "Booking.XunitTests/PricingTests.cs"
+      ],
+      "integration": [
+        "Booking.NUnitTests/BookingStoreTests.cs"
+      ],
+      "api": [],
+      "gui": [],
+      "manual": [
+        "manual/front-desk-checks.md"
+      ]
+    }
+  },
+  "suites": {
+    "library-lending-python": {
+      "smoke": "make smoke",
+      "regression": "make regression",
+      "full": "make full"
+    },
+    "storefront-web": {
+      "smoke": "npm run test:smoke",
+      "regression": "npm run test:regression",
+      "full": "npm run test:full"
+    },
+    "parcel-tracking-java": {
+      "smoke": "./run-tests.sh smoke",
+      "regression": "./run-tests.sh regression",
+      "full": "./run-tests.sh full"
+    },
+    "room-booking-dotnet": {
+      "smoke": "./run-tests.sh smoke",
+      "regression": "./run-tests.sh regression",
+      "full": "./run-tests.sh full"
+    }
+  },
+  "environments": {
+    "library-lending-python": {
+      "suites": {
+        "smoke": [
+          "test"
+        ],
+        "regression": [
+          "test"
+        ],
+        "full": [
+          "test"
+        ]
+      },
+      "acceptance": [
+        "manual/retest_cases_v3_FINAL.csv: RT-01"
+      ]
+    },
+    "storefront-web": {
+      "suites": {
+        "smoke": [
+          "test",
+          "integration",
+          "acceptance"
+        ],
+        "regression": [
+          "test",
+          "integration"
+        ],
+        "full": [
+          "test"
+        ]
+      },
+      "acceptance": [
+        "manual/acceptance.md: A1",
+        "manual/acceptance.md: A2",
+        "manual/acceptance.md: A3"
+      ]
+    },
+    "parcel-tracking-java": {
+      "suites": {
+        "smoke": [
+          "test"
+        ],
+        "regression": [
+          "test"
+        ],
+        "full": [
+          "test"
+        ]
+      },
+      "acceptance": [
+        "manual/retest_parcels_2024.csv: 1"
+      ]
+    },
+    "room-booking-dotnet": {
+      "suites": {
+        "smoke": [
+          "test"
+        ],
+        "regression": [
+          "test"
+        ],
+        "full": [
+          "test"
+        ]
+      },
+      "acceptance": [
+        "manual/front-desk-checks.md: FD-5"
+      ]
+    }
+  },
+  "problems": [
+    {
+      "kind": "duplicate",
+      "project": "library-lending-python",
+      "note": "Books are due after 21 days",
+      "tests": [
+        "tests/unit/test_loans.py: test_borrowed_book_is_due_in_three_weeks",
+        "tests/unit/test_loans_copy.py: test_borrowed_book_is_due_in_three_weeks",
+        "tests/test_loans_old.py: TestLoans / test1"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "library-lending-python",
+      "note": "An item can be on loan once",
+      "tests": [
+        "tests/unit/test_loans.py: TestBorrowingLimits / test_item_already_on_loan",
+        "tests/unit/test_loans_copy.py: TestBorrowingLimits / test_item_already_on_loan",
+        "tests/test_loans_old.py: TestLoans / test2"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "library-lending-python",
+      "note": "DVDs are due after 7 days, also covered by a case of the parameterised test",
+      "tests": [
+        "tests/unit/test_loans.py: test_loan_period_depends_on_item_kind",
+        "tests/test_loans_old.py: TestLoans / testBorrowDVD",
+        "tests/test_loans_old.py: TestLoans / test_borrow_dvd_2"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "library-lending-python",
+      "note": "Unpaid fines block a loan",
+      "tests": [
+        "tests/unit/test_loans.py: TestBorrowingLimits / test_unpaid_fines_block_new_loans",
+        "tests/unit/test_loans_copy.py: TestBorrowingLimits / test_unpaid_fines_block_new_loans_v2"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "library-lending-python",
+      "note": "Fines stop at 10.00",
+      "tests": [
+        "tests/unit/test_loans.py: test_fine_is_capped",
+        "tests/test_loans_old.py: test_fines",
+        "tests/misc/test_stuff.py: test_renewal_is_free",
+        "tests/regression/test_bug_1123.py: test_bug_1123"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "library-lending-python",
+      "note": "Adults can borrow ten items, also a case of the parameterised test",
+      "tests": [
+        "tests/unit/test_loans.py: TestBorrowingLimits / test_member_cannot_exceed_loan_limit",
+        "tests/integration/test_loan_limits.py: test_adult_limit_is_ten"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "library-lending-python",
+      "note": "ISBN check digit, with the same examples",
+      "tests": [
+        "tests/integration/test_catalogue_import.py: test_isbn_check_digit",
+        "tests/misc/test_stuff.py: test_isbn"
+      ]
+    },
+    {
+      "kind": "look-alike",
+      "project": "library-lending-python",
+      "note": "Either side of the fine cap",
+      "tests": [
+        "tests/unit/test_loans_copy.py: test_fine_just_below_the_cap",
+        "tests/unit/test_loans_copy.py: test_fine_exactly_at_the_cap"
+      ]
+    },
+    {
+      "kind": "stale-skip",
+      "project": "library-lending-python",
+      "note": "Renewals still exist and these would pass",
+      "tests": [
+        "tests/test_loans_old.py: TestLoans / test_renew",
+        "tests/test_loans_old.py: TestLoans / test_renew_twice",
+        "tests/regression/test_bug_1123.py: test_bug_1123_negative"
+      ]
+    },
+    {
+      "kind": "removed-feature",
+      "project": "library-lending-python",
+      "note": "There is no lending.fax module, so pytest skips the whole file",
+      "tests": [
+        "tests/test_fax_notices.py: test_overdue_notice_is_faxed",
+        "tests/test_fax_notices.py: test_fax_is_retried_when_line_is_busy",
+        "tests/test_fax_notices.py: test_no_fax_number"
+      ]
+    },
+    {
+      "kind": "unclear-name",
+      "project": "library-lending-python",
+      "note": "test_renewal_is_free checks the fine cap",
+      "tests": [
+        "tests/test_loans_old.py: TestLoans / test1",
+        "tests/test_loans_old.py: TestLoans / test2",
+        "tests/misc/test_stuff.py: test_it_works",
+        "tests/misc/test_stuff.py: test_temp",
+        "tests/misc/test_stuff.py: test_renewal_is_free",
+        "tests/regression/test_bug_1123.py: test_bug_1123"
+      ]
+    },
+    {
+      "kind": "no-check",
+      "project": "library-lending-python",
+      "note": "No assertion",
+      "tests": [
+        "tests/misc/test_stuff.py: test_it_works",
+        "tests/misc/test_stuff.py: test_temp"
+      ]
+    },
+    {
+      "kind": "wrong-place",
+      "project": "library-lending-python",
+      "note": "The loan limit test reads no files, and the others belong with the catalogue and loan tests",
+      "tests": [
+        "tests/integration/test_loan_limits.py: test_adult_limit_is_ten",
+        "tests/misc/test_stuff.py: test_isbn",
+        "tests/misc/test_stuff.py: test_searchCatalogue",
+        "tests/misc/test_stuff.py: test_LIB_482_junior_limit"
+      ]
+    },
+    {
+      "kind": "inconsistent-tags",
+      "project": "library-lending-python",
+      "note": "smoke, Smoke, smoke_test and sanity",
+      "tests": [
+        "tests/unit/test_loans.py: test_borrowed_book_is_due_in_three_weeks",
+        "tests/test_loans_old.py: TestLoans / test1",
+        "tests/unit/test_loans_copy.py: test_borrowed_book_is_due_in_three_weeks",
+        "tests/misc/test_stuff.py: test_isbn"
+      ]
+    },
+    {
+      "kind": "inconsistent-tags",
+      "project": "library-lending-python",
+      "note": "P1 and p1",
+      "tests": [
+        "tests/test_loans_old.py: TestLoans / testBorrowDVD",
+        "tests/test_loans_old.py: TestLoans / test_borrow_dvd_2"
+      ]
+    },
+    {
+      "kind": "inconsistent-tags",
+      "project": "library-lending-python",
+      "note": "fines and fine",
+      "tests": [
+        "tests/unit/test_loans.py: TestBorrowingLimits / test_unpaid_fines_block_new_loans",
+        "tests/unit/test_loans_copy.py: TestBorrowingLimits / test_unpaid_fines_block_new_loans_v2"
+      ]
+    },
+    {
+      "kind": "repeated-higher",
+      "project": "library-lending-python",
+      "note": "Loan period per kind of item",
+      "provenBy": [
+        "tests/unit/test_loans.py: test_loan_period_depends_on_item_kind"
+      ],
+      "tests": [
+        "tests/api/test_loans_api.py: test_due_date_per_kind",
+        "manual/retest_cases_v3_FINAL.csv: RT-02"
+      ]
+    },
+    {
+      "kind": "other-environment",
+      "project": "library-lending-python",
+      "note": "Loan period per kind of item",
+      "provenBy": [
+        "tests/unit/test_loans.py: test_loan_period_depends_on_item_kind"
+      ],
+      "tests": [
+        "manual/retest_cases_v3_FINAL.csv: RT-01"
+      ]
+    },
+    {
+      "kind": "repeated-higher",
+      "project": "library-lending-python",
+      "note": "Loan limits",
+      "provenBy": [
+        "tests/unit/test_loans.py: TestBorrowingLimits / test_member_cannot_exceed_loan_limit"
+      ],
+      "tests": [
+        "tests/api/test_loans_api.py: test_loan_limit_for_adults",
+        "tests/api/test_loans_api.py: test_loan_limit_for_juniors",
+        "manual/retest_cases_v3_FINAL.csv: RT-03",
+        "manual/retest_cases_v3_FINAL.csv: RT-04"
+      ]
+    },
+    {
+      "kind": "repeated-higher",
+      "project": "library-lending-python",
+      "note": "No fine when returned in time",
+      "provenBy": [
+        "tests/unit/test_loans.py: test_no_fine_when_returned_in_time"
+      ],
+      "tests": [
+        "manual/retest_cases_v3_FINAL.csv: RT-06"
+      ]
+    },
+    {
+      "kind": "repeated-higher",
+      "project": "library-lending-python",
+      "note": "Searching the catalogue",
+      "provenBy": [
+        "tests/integration/test_catalogue_import.py: test_search_matches_all_words"
+      ],
+      "tests": [
+        "manual/retest_cases_v3_FINAL.csv: RT-07"
+      ]
+    },
+    {
+      "kind": "worth-keeping",
+      "project": "library-lending-python",
+      "note": "Shows that a refused loan becomes status 409. One such test is enough",
+      "tests": [
+        "tests/api/test_loans_api.py: test_item_on_loan_is_a_conflict"
+      ]
+    },
+    {
+      "kind": "worth-keeping",
+      "project": "library-lending-python",
+      "note": "Smoke test of the whole loan route, and the only test of the search route",
+      "tests": [
+        "tests/api/test_loans_api.py: test_post_loan_returns_due_date",
+        "tests/api/test_loans_api.py: test_search_books"
+      ]
+    },
+    {
+      "kind": "too-high",
+      "project": "library-lending-python",
+      "note": "Pure functions, tested among the file imports",
+      "lowestLevel": "unit",
+      "tests": [
+        "tests/integration/test_catalogue_import.py: test_isbn_check_digit",
+        "tests/integration/test_catalogue_import.py: test_search_matches_all_words"
+      ]
+    },
+    {
+      "kind": "too-high",
+      "project": "library-lending-python",
+      "note": "The fine is added to the member's account",
+      "lowestLevel": "unit",
+      "tests": [
+        "manual/retest_cases_v3_FINAL.csv: RT-05"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "library-lending-python",
+      "note": "The same manual case twice",
+      "tests": [
+        "manual/retest_cases_v3_FINAL.csv: RT-01",
+        "manual/retest_cases_v3_FINAL.csv: RT-09"
+      ]
+    },
+    {
+      "kind": "removed-feature",
+      "project": "library-lending-python",
+      "note": "Fax support is gone",
+      "tests": [
+        "manual/retest_cases_v3_FINAL.csv: RT-08"
+      ]
+    },
+    {
+      "kind": "gap",
+      "project": "library-lending-python",
+      "note": "Returning an item frees it and adds the fine to the account",
+      "source": "lending/loans.py",
+      "symbol": "give_back",
+      "lowestLevel": "unit"
+    },
+    {
+      "kind": "gap",
+      "project": "library-lending-python",
+      "note": "Listing overdue loans",
+      "source": "lending/store.py",
+      "symbol": ".overdue(",
+      "lowestLevel": "integration"
+    },
+    {
+      "kind": "gap",
+      "project": "library-lending-python",
+      "note": "Returning an item over HTTP",
+      "source": "lending/api.py",
+      "symbol": "\"DELETE\"",
+      "lowestLevel": "api"
+    },
+    {
+      "kind": "suite-mismatch",
+      "project": "library-lending-python",
+      "note": "Meant as smoke tests, but tagged differently, so the smoke suite skips them",
+      "tests": [
+        "tests/test_loans_old.py: TestLoans / test1",
+        "tests/unit/test_loans_copy.py: test_borrowed_book_is_due_in_three_weeks",
+        "tests/misc/test_stuff.py: test_isbn"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "storefront-web",
+      "note": "Adding an item twice adds up",
+      "tests": [
+        "tests/unit/cart.test.ts: Cart / merges repeated additions of the same item",
+        "tests/unit/cart2.test.ts: Cart / merges repeated additions of the same item",
+        "tests/unit/cart2.test.ts: Cart / should merge same items"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "storefront-web",
+      "note": "An empty cart costs nothing",
+      "tests": [
+        "tests/unit/cart.test.ts: Cart / starts empty and costs nothing",
+        "tests/cartNEW.spec.ts: cart tests / empty cart is 0 @Smoke"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "storefront-web",
+      "note": "Shipping to Belgium, also a row of the parameterised test",
+      "tests": [
+        "tests/unit/cart.test.ts: Cart / shipping / costs $cents cents to $country",
+        "tests/unit/cart2.test.ts: shipping BE",
+        "tests/cartNEW.spec.ts: cart tests / Shipping_Belgium_Returns495"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "storefront-web",
+      "note": "The slug of Blue Mug, also a round of the loop",
+      "tests": [
+        "tests/legacy/slug.test.js: slugify / turns \"${title}\" into \"${slug}\"",
+        "tests/cartNEW.spec.ts: cart tests / slug works"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "storefront-web",
+      "note": "The guest order, in two frameworks",
+      "tests": [
+        "e2e/checkout.spec.ts: Checkout / guest can order with a delivery address @smoke",
+        "e2e/checkout-old.spec.ts: checkout @smoketest",
+        "cypress/e2e/checkout_final_v2.cy.js: checkout FINAL / guest order"
+      ]
+    },
+    {
+      "kind": "look-alike",
+      "project": "storefront-web",
+      "note": "Either side of the limit per item",
+      "tests": [
+        "tests/unit/cart2.test.ts: Cart / allows 20 of one item",
+        "tests/unit/cart2.test.ts: Cart / refuses 21 of one item"
+      ]
+    },
+    {
+      "kind": "stale-skip",
+      "project": "storefront-web",
+      "note": "The discount rounding still exists and this would pass",
+      "tests": [
+        "tests/unit/cart2.test.ts: Cart / rounds the discount (broken since the summer sale)"
+      ]
+    },
+    {
+      "kind": "removed-feature",
+      "project": "storefront-web",
+      "note": "Wishlists, fax orders and Internet Explorer support are gone",
+      "tests": [
+        "tests/legacy/wishlist.test.js: Wishlist / saves an item for later",
+        "tests/legacy/wishlist.test.js: Wishlist / can be shared by link",
+        "e2e/checkout-old.spec.ts: checkout with fax order form",
+        "cypress/e2e/checkout_final_v2.cy.js: checkout FINAL / guest order Internet Explorer"
+      ]
+    },
+    {
+      "kind": "unclear-name",
+      "project": "storefront-web",
+      "note": "",
+      "tests": [
+        "tests/unit/cart2.test.ts: test 1",
+        "tests/cartNEW.spec.ts: cart tests / slug works",
+        "e2e/tmp.spec.ts: debug"
+      ]
+    },
+    {
+      "kind": "no-check",
+      "project": "storefront-web",
+      "note": "",
+      "tests": [
+        "tests/unit/cart2.test.ts: test 1",
+        "e2e/tmp.spec.ts: debug"
+      ]
+    },
+    {
+      "kind": "wrong-place",
+      "project": "storefront-web",
+      "note": "Slugs are neither cart nor checkout",
+      "tests": [
+        "tests/cartNEW.spec.ts: cart tests / slug works",
+        "e2e/checkout-old.spec.ts: slug in url"
+      ]
+    },
+    {
+      "kind": "inconsistent-tags",
+      "project": "storefront-web",
+      "note": "@smoke, @Smoke and @smoketest",
+      "tests": [
+        "e2e/checkout.spec.ts: Checkout / guest can order with a delivery address @smoke",
+        "tests/cartNEW.spec.ts: cart tests / empty cart is 0 @Smoke",
+        "e2e/checkout-old.spec.ts: checkout @smoketest"
+      ]
+    },
+    {
+      "kind": "inconsistent-tags",
+      "project": "storefront-web",
+      "note": "@checkout and @Checkout, set on the group",
+      "tests": [
+        "e2e/checkout.spec.ts: Checkout / missing address fields are pointed out",
+        "cypress/e2e/checkout_final_v2.cy.js: checkout FINAL / guest order"
+      ]
+    },
+    {
+      "kind": "repeated-higher",
+      "project": "storefront-web",
+      "note": "Shipping costs per country",
+      "provenBy": [
+        "tests/unit/cart.test.ts: Cart / shipping / costs $cents cents to $country"
+      ],
+      "tests": [
+        "e2e/shipping.spec.ts: shipping costs for ${country} @regression",
+        "manual/regression-before-release.md: M2",
+        "manual/regression-before-release.md: M3"
+      ]
+    },
+    {
+      "kind": "repeated-higher",
+      "project": "storefront-web",
+      "note": "Free shipping",
+      "provenBy": [
+        "tests/unit/cart.test.ts: Cart / shipping / is free from 50 euros after discount"
+      ],
+      "tests": [
+        "e2e/shipping.spec.ts: free shipping from 50 euro @regression",
+        "manual/regression-before-release.md: M4"
+      ]
+    },
+    {
+      "kind": "repeated-higher",
+      "project": "storefront-web",
+      "note": "Voucher discount",
+      "provenBy": [
+        "tests/unit/cart.test.ts: Cart / vouchers / takes a percentage off the subtotal"
+      ],
+      "tests": [
+        "e2e/voucher.spec.ts: voucher gives 10% off",
+        "manual/regression-before-release.md: M5"
+      ]
+    },
+    {
+      "kind": "repeated-higher",
+      "project": "storefront-web",
+      "note": "Limit per item",
+      "provenBy": [
+        "tests/unit/cart2.test.ts: Cart / refuses 21 of one item"
+      ],
+      "tests": [
+        "e2e/voucher.spec.ts: max 20 of one item",
+        "manual/regression-before-release.md: M9"
+      ]
+    },
+    {
+      "kind": "repeated-higher",
+      "project": "storefront-web",
+      "note": "Guest order, by hand in four browsers",
+      "provenBy": [
+        "e2e/checkout.spec.ts: Checkout / guest can order with a delivery address @smoke"
+      ],
+      "tests": [
+        "manual/regression-before-release.md: M1"
+      ]
+    },
+    {
+      "kind": "worth-keeping",
+      "project": "storefront-web",
+      "note": "One complete order through the real pages",
+      "tests": [
+        "e2e/checkout.spec.ts: Checkout / guest can order with a delivery address @smoke"
+      ]
+    },
+    {
+      "kind": "worth-keeping",
+      "project": "storefront-web",
+      "note": "Needs a person",
+      "tests": [
+        "manual/regression-before-release.md: M12"
+      ]
+    },
+    {
+      "kind": "too-high",
+      "project": "storefront-web",
+      "note": "A voucher needs a minimum order",
+      "lowestLevel": "unit",
+      "tests": [
+        "e2e/voucher.spec.ts: voucher needs 30 euro",
+        "manual/regression-before-release.md: M6"
+      ]
+    },
+    {
+      "kind": "too-high",
+      "project": "storefront-web",
+      "note": "Searching products. The Cypress test replaces the server with fixed answers, so only the manual cases reach the search itself",
+      "lowestLevel": "unit",
+      "tests": [
+        "manual/regression-before-release.md: M7",
+        "manual/regression-before-release.md: M8"
+      ]
+    },
+    {
+      "kind": "too-high",
+      "project": "storefront-web",
+      "note": "Cancelling an order",
+      "lowestLevel": "integration",
+      "tests": [
+        "manual/regression-before-release.md: M10"
+      ]
+    },
+    {
+      "kind": "removed-feature",
+      "project": "storefront-web",
+      "note": "Wishlists are gone",
+      "tests": [
+        "manual/regression-before-release.md: M11"
+      ]
+    },
+    {
+      "kind": "wrong-place",
+      "project": "storefront-web",
+      "note": "A cart limit among the voucher tests",
+      "tests": [
+        "e2e/voucher.spec.ts: max 20 of one item"
+      ]
+    },
+    {
+      "kind": "gap",
+      "project": "storefront-web",
+      "note": "Searching products",
+      "source": "src/products.ts",
+      "symbol": "searchProducts",
+      "lowestLevel": "unit"
+    },
+    {
+      "kind": "gap",
+      "project": "storefront-web",
+      "note": "Cancelling an order",
+      "source": "src/orders.ts",
+      "symbol": ".cancel(",
+      "lowestLevel": "integration"
+    },
+    {
+      "kind": "gap",
+      "project": "storefront-web",
+      "note": "An unknown voucher is refused",
+      "source": "src/orders.ts",
+      "symbol": "Unknown voucher",
+      "lowestLevel": "unit"
+    },
+    {
+      "kind": "gap",
+      "project": "storefront-web",
+      "note": "Placing an order over HTTP succeeds",
+      "source": "src/server.ts",
+      "symbol": "201",
+      "lowestLevel": "api"
+    },
+    {
+      "kind": "never-runs",
+      "project": "storefront-web",
+      "note": "The commands only name tests/unit, tests/integration, tests/api and tests/legacy",
+      "tests": [
+        "tests/cartNEW.spec.ts: cart tests / Shipping_Belgium_Returns495",
+        "tests/cartNEW.spec.ts: cart tests / empty cart is 0 @Smoke",
+        "tests/cartNEW.spec.ts: cart tests / slug works"
+      ]
+    },
+    {
+      "kind": "suite-mismatch",
+      "project": "storefront-web",
+      "note": "--grep @smoke also matches @smoketest, so this duplicate runs in the smoke suite",
+      "tests": [
+        "e2e/checkout-old.spec.ts: checkout @smoketest"
+      ]
+    },
+    {
+      "kind": "other-environment",
+      "project": "storefront-web",
+      "note": "Guest order and shipping, accepted by the shop owner",
+      "provenBy": [
+        "e2e/checkout.spec.ts: Checkout / guest can order with a delivery address @smoke",
+        "tests/unit/cart.test.ts: Cart / shipping / costs $cents cents to $country"
+      ],
+      "tests": [
+        "manual/acceptance.md: A1",
+        "manual/acceptance.md: A2"
+      ]
+    },
+    {
+      "kind": "worth-keeping",
+      "project": "storefront-web",
+      "note": "Needs a person",
+      "tests": [
+        "manual/acceptance.md: A3"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "parcel-tracking-java",
+      "note": "History of a delivered parcel",
+      "tests": [
+        "src/test/java/example/parcels/ParcelTest.java: ParcelTest / recordsHistory",
+        "src/test/java/example/parcels/ParcelTest2.java: ParcelTest2 / testHistory"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "parcel-tracking-java",
+      "note": "Malformed codes, all cases of the parameterised test",
+      "tests": [
+        "src/test/java/example/parcels/ParcelTest.java: ParcelTest / refusesMalformedCodes",
+        "src/test/java/example/parcels/ParcelTest2.java: ParcelTest2 / test_invalid_code",
+        "src/test/java/example/parcels/ParcelTest2.java: ParcelTest2 / test_invalid_code2"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "parcel-tracking-java",
+      "note": "Prices, all rows of the parameterised test",
+      "tests": [
+        "src/test/java/example/parcels/TariffTest.java: TariffTest / pricePerWeightBand",
+        "src/test/java/example/parcels/legacy/PriceTests.java: PriceTests / testPrice",
+        "src/test/java/example/parcels/legacy/PriceTests.java: PriceTests / testPrice1000",
+        "src/test/java/example/parcels/legacy/PriceTests.java: PriceTests / testPrice1001",
+        "src/test/java/example/parcels/legacy/PriceTests.java: PriceTests / weight_is_correct",
+        "src/test/java/example/parcels/routing/PricingRoutingTest.java: PricingRoutingTest / expressPrice"
+      ]
+    },
+    {
+      "kind": "look-alike",
+      "project": "parcel-tracking-java",
+      "note": "Either side of a weight band. Each repeats a row of the parameterised test, but not the other",
+      "tests": [
+        "src/test/java/example/parcels/legacy/PriceTests.java: PriceTests / testPrice1000",
+        "src/test/java/example/parcels/legacy/PriceTests.java: PriceTests / testPrice1001"
+      ]
+    },
+    {
+      "kind": "stale-skip",
+      "project": "parcel-tracking-java",
+      "note": "Moving between depots still works and this would pass",
+      "tests": [
+        "src/test/java/example/parcels/ParcelTest2.java: ParcelTest2 / inTransitTwice"
+      ]
+    },
+    {
+      "kind": "removed-feature",
+      "project": "parcel-tracking-java",
+      "note": "Pickup points and cash on delivery are gone",
+      "tests": [
+        "src/test/java/example/parcels/legacy/PickupPointTest.java: PickupPointTest / parcelWaitsFourteenDays",
+        "src/test/java/example/parcels/legacy/PickupPointTest.java: PickupPointTest / customerShowsBarcode",
+        "src/test/java/example/parcels/legacy/PriceTests.java: PriceTests / testCashOnDelivery"
+      ]
+    },
+    {
+      "kind": "unclear-name",
+      "project": "parcel-tracking-java",
+      "note": "weight_is_correct checks an express price",
+      "tests": [
+        "src/test/java/example/parcels/ParcelTest2.java: ParcelTest2 / test3",
+        "src/test/java/example/parcels/legacy/PriceTests.java: PriceTests / weight_is_correct"
+      ]
+    },
+    {
+      "kind": "no-check",
+      "project": "parcel-tracking-java",
+      "note": "",
+      "tests": [
+        "src/test/java/example/parcels/ParcelTest2.java: ParcelTest2 / test3"
+      ]
+    },
+    {
+      "kind": "wrong-place",
+      "project": "parcel-tracking-java",
+      "note": "A price test among the routing tests",
+      "tests": [
+        "src/test/java/example/parcels/routing/PricingRoutingTest.java: PricingRoutingTest / expressPrice"
+      ]
+    },
+    {
+      "kind": "inconsistent-tags",
+      "project": "parcel-tracking-java",
+      "note": "smoke, Smoke and smoke-tests",
+      "tests": [
+        "src/test/java/example/parcels/ParcelTest.java: ParcelTest / recordsHistory",
+        "src/test/java/example/parcels/ParcelTest2.java: ParcelTest2 / testHistory",
+        "src/test/java/example/parcels/routing/PricingRoutingTest.java: PricingRoutingTest / expressPrice"
+      ]
+    },
+    {
+      "kind": "inconsistent-tags",
+      "project": "parcel-tracking-java",
+      "note": "pricing and Pricing",
+      "tests": [
+        "src/test/java/example/parcels/TariffTest.java: TariffTest / pricePerWeightBand",
+        "src/test/java/example/parcels/routing/PricingRoutingTest.java: PricingRoutingTest / expressPrice"
+      ]
+    },
+    {
+      "kind": "other-environment",
+      "project": "parcel-tracking-java",
+      "note": "History of a delivered parcel",
+      "provenBy": [
+        "src/test/java/example/parcels/ParcelTest.java: ParcelTest / recordsHistory"
+      ],
+      "tests": [
+        "manual/retest_parcels_2024.csv: 1"
+      ]
+    },
+    {
+      "kind": "repeated-higher",
+      "project": "parcel-tracking-java",
+      "note": "A parcel cannot skip the depot",
+      "provenBy": [
+        "src/test/java/example/parcels/routing/TransitRulesTest.java: TransitRulesTest / cannotSkipTheDepot"
+      ],
+      "tests": [
+        "manual/retest_parcels_2024.csv: 2"
+      ]
+    },
+    {
+      "kind": "repeated-higher",
+      "project": "parcel-tracking-java",
+      "note": "Price per weight",
+      "provenBy": [
+        "src/test/java/example/parcels/TariffTest.java: TariffTest / pricePerWeightBand"
+      ],
+      "tests": [
+        "manual/retest_parcels_2024.csv: 3"
+      ]
+    },
+    {
+      "kind": "worth-keeping",
+      "project": "parcel-tracking-java",
+      "note": "Shows that a refused move becomes status 409",
+      "tests": [
+        "src/test/java/example/parcels/http/TrackingServerTest.java: TrackingServerTest / refusesToSkipTheDepot"
+      ]
+    },
+    {
+      "kind": "too-high",
+      "project": "parcel-tracking-java",
+      "note": "Island surcharge and returning a parcel",
+      "lowestLevel": "unit",
+      "tests": [
+        "manual/retest_parcels_2024.csv: 5",
+        "manual/retest_parcels_2024.csv: 6"
+      ]
+    },
+    {
+      "kind": "removed-feature",
+      "project": "parcel-tracking-java",
+      "note": "Pickup points are gone",
+      "tests": [
+        "manual/retest_parcels_2024.csv: 4"
+      ]
+    },
+    {
+      "kind": "gap",
+      "project": "parcel-tracking-java",
+      "note": "Extra cost for islands",
+      "source": "src/main/java/example/parcels/Tariff.java",
+      "symbol": "islandSurchargeCents",
+      "lowestLevel": "unit"
+    },
+    {
+      "kind": "gap",
+      "project": "parcel-tracking-java",
+      "note": "An unknown parcel gives status 404",
+      "source": "src/main/java/example/parcels/TrackingServer.java",
+      "symbol": "404",
+      "lowestLevel": "api"
+    },
+    {
+      "kind": "never-runs",
+      "project": "parcel-tracking-java",
+      "note": "Maven only runs classes whose name starts with Test or ends in Test, Tests or TestCase",
+      "tests": [
+        "src/test/java/example/parcels/ParcelTest2.java: ParcelTest2 / testHistory",
+        "src/test/java/example/parcels/ParcelTest2.java: ParcelTest2 / test_invalid_code",
+        "src/test/java/example/parcels/ParcelTest2.java: ParcelTest2 / test_invalid_code2",
+        "src/test/java/example/parcels/ParcelTest2.java: ParcelTest2 / test3",
+        "src/test/java/example/parcels/ParcelTest2.java: ParcelTest2 / inTransitTwice"
+      ]
+    },
+    {
+      "kind": "suite-mismatch",
+      "project": "parcel-tracking-java",
+      "note": "Meant as a smoke test, but tagged smoke-tests",
+      "tests": [
+        "src/test/java/example/parcels/routing/PricingRoutingTest.java: PricingRoutingTest / expressPrice"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "room-booking-dotnet",
+      "note": "Arriving on departure day",
+      "tests": [
+        "Booking.NUnitTests/RoomAvailabilityTests.cs: RoomAvailabilityTests / New_guests_can_arrive_on_departure_day",
+        "Booking.NUnitTests/RoomTests_Old.cs: RoomTests_Old / Test1"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "room-booking-dotnet",
+      "note": "Seven nights cost 630 and six cost 600, in two frameworks, also rows of the parameterised test",
+      "tests": [
+        "Booking.XunitTests/PricingTests.cs: PricingTests / Price_includes_the_weekly_discount",
+        "Booking.NUnitTests/RoomTests_Old.cs: RoomTests_Old / testWeeklyDiscount",
+        "Booking.NUnitTests/RoomTests_Old.cs: RoomTests_Old / testNoWeeklyDiscount",
+        "Booking.XunitTests/MiscTests.cs: MiscTests / seven_nights_630"
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "project": "room-booking-dotnet",
+      "note": "Overlapping stays, in two frameworks, also a case of the parameterised test",
+      "tests": [
+        "Booking.NUnitTests/RoomAvailabilityTests.cs: RoomAvailabilityTests / Overlapping_stays_are_refused",
+        "Booking.XunitTests/MiscTests.cs: MiscTests / Overlap_IsRefused_NEW"
+      ]
+    },
+    {
+      "kind": "look-alike",
+      "project": "room-booking-dotnet",
+      "note": "Either side of the weekly discount",
+      "tests": [
+        "Booking.NUnitTests/RoomTests_Old.cs: RoomTests_Old / testWeeklyDiscount",
+        "Booking.NUnitTests/RoomTests_Old.cs: RoomTests_Old / testNoWeeklyDiscount"
+      ]
+    },
+    {
+      "kind": "removed-feature",
+      "project": "room-booking-dotnet",
+      "note": "Breakfast vouchers and cancelling are not in the application",
+      "tests": [
+        "Booking.XunitTests/BreakfastVoucherTests.cs: BreakfastVoucherTests / Voucher_is_printed_per_guest",
+        "Booking.XunitTests/BreakfastVoucherTests.cs: BreakfastVoucherTests / Voucher_expires_at_eleven",
+        "Booking.NUnitTests/RoomTests_Old.cs: RoomTests_Old / Cancel"
+      ]
+    },
+    {
+      "kind": "unclear-name",
+      "project": "room-booking-dotnet",
+      "note": "",
+      "tests": [
+        "Booking.NUnitTests/RoomTests_Old.cs: RoomTests_Old / Test1",
+        "Booking.NUnitTests/RoomTests_Old.cs: RoomTests_Old / BookingWorks"
+      ]
+    },
+    {
+      "kind": "no-check",
+      "project": "room-booking-dotnet",
+      "note": "",
+      "tests": [
+        "Booking.NUnitTests/RoomTests_Old.cs: RoomTests_Old / BookingWorks"
+      ]
+    },
+    {
+      "kind": "wrong-place",
+      "project": "room-booking-dotnet",
+      "note": "A price test and an availability test in a file for anything",
+      "tests": [
+        "Booking.XunitTests/MiscTests.cs: MiscTests / seven_nights_630",
+        "Booking.XunitTests/MiscTests.cs: MiscTests / Overlap_IsRefused_NEW"
+      ]
+    },
+    {
+      "kind": "inconsistent-tags",
+      "project": "room-booking-dotnet",
+      "note": "Smoke and smoke, and the trait names Category and category",
+      "tests": [
+        "Booking.NUnitTests/RoomAvailabilityTests.cs: RoomAvailabilityTests / New_guests_can_arrive_on_departure_day",
+        "Booking.NUnitTests/RoomTests_Old.cs: RoomTests_Old / Test1",
+        "Booking.XunitTests/MiscTests.cs: MiscTests / seven_nights_630"
+      ]
+    },
+    {
+      "kind": "repeated-higher",
+      "project": "room-booking-dotnet",
+      "note": "Overlapping stays",
+      "provenBy": [
+        "Booking.NUnitTests/RoomAvailabilityTests.cs: RoomAvailabilityTests / Overlapping_stays_are_refused"
+      ],
+      "tests": [
+        "manual/front-desk-checks.md: FD-1"
+      ]
+    },
+    {
+      "kind": "repeated-higher",
+      "project": "room-booking-dotnet",
+      "note": "Weekly discount",
+      "provenBy": [
+        "Booking.XunitTests/PricingTests.cs: PricingTests / Price_includes_the_weekly_discount"
+      ],
+      "tests": [
+        "manual/front-desk-checks.md: FD-2"
+      ]
+    },
+    {
+      "kind": "other-environment",
+      "project": "room-booking-dotnet",
+      "note": "Bookings survive a restart",
+      "provenBy": [
+        "Booking.NUnitTests/BookingStoreTests.cs: BookingStoreTests / Stays_are_read_back_from_disk"
+      ],
+      "tests": [
+        "manual/front-desk-checks.md: FD-5"
+      ]
+    },
+    {
+      "kind": "too-high",
+      "project": "room-booking-dotnet",
+      "note": "Which rooms are free",
+      "lowestLevel": "unit",
+      "tests": [
+        "manual/front-desk-checks.md: FD-3"
+      ]
+    },
+    {
+      "kind": "removed-feature",
+      "project": "room-booking-dotnet",
+      "note": "Breakfast vouchers are gone",
+      "tests": [
+        "manual/front-desk-checks.md: FD-4"
+      ]
+    },
+    {
+      "kind": "gap",
+      "project": "room-booking-dotnet",
+      "note": "Checking whether a room is free",
+      "source": "Booking/Room.cs",
+      "symbol": "IsFree",
+      "lowestLevel": "unit"
+    },
+    {
+      "kind": "gap",
+      "project": "room-booking-dotnet",
+      "note": "Removing old stays from the file",
+      "source": "Booking/BookingStore.cs",
+      "symbol": "RemoveStaysBefore",
+      "lowestLevel": "integration"
+    }
+  ]
+}

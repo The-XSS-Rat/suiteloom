@@ -1,0 +1,7 @@
+nr;what to do;expected;who;minutes;environment
+1;Register a parcel and scan it through every step until delivered;History shows four steps;Desk;30;acceptance
+2;Try to deliver a parcel that never left the depot;Scanner refuses;Desk;20;test
+3;Weigh a parcel of 1001 grams and look up the price;7.90;Desk;10;test
+4;Hand over a parcel at a pickup point;Customer signs;Driver;45;test
+5;Send a parcel to an island postcode;6.50 extra on the label;Desk;15;test
+6;Return a parcel from the depot to the sender;State is RETURNED;Depot;40;test

@@ -27,7 +27,7 @@ After the build, `dist/` runs with Node alone: no internet connection and no `no
 | Command | What it does |
 | --- | --- |
 | `npm test` | Unit and server tests |
-| `npm run test:e2e` | Builds, then tests in the installed Chrome |
+| `npm run test:e2e` | Builds, then tests in the installed Chrome. Set `CHROME_PATH` if it is not found |
 | `npm run check` | Type check and all tests |
 | `npm run dev:web` | Interface with live reload, next to a running `npm start` |
 
@@ -38,7 +38,7 @@ After the build, `dist/` runs with Node alone: no internet connection and no `no
 | `src/scan.ts` | Walks a folder and collects tests and problems |
 | `src/server.ts` | Local web server and API |
 | `web/` | Browser interface |
-| `samples/` | Made-up projects with realistic tests in four languages |
+| `samples/` | Made-up projects in four languages, with neglected tests and a record of what is wrong |
 | `vendor/grammars/` | Parser grammars, bundled for offline use |
 
 To add a language, implement `Recogniser` from `src/types.ts` and add it to `src/recognisers.ts`. The grammars for Java, JavaScript, TypeScript and C# are already bundled.

@@ -20,7 +20,7 @@ function post(body: string, contentType = "application/json") {
 test("scans a folder", async () => {
   const response = await post(JSON.stringify({ path: path.resolve("samples/library-lending-python") }));
   expect(response.status).toBe(200);
-  expect((await response.json()).tests).toHaveLength(20);
+  expect((await response.json()).tests).toHaveLength(52);
 });
 
 test("explains bad requests", async () => {

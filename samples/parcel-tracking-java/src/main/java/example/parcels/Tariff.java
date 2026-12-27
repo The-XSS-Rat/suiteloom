@@ -8,4 +8,9 @@ public final class Tariff {
         int base = grams <= 1_000 ? 550 : grams <= 5_000 ? 790 : grams <= 10_000 ? 1_190 : 1_890;
         return express ? base + base / 2 : base;
     }
+
+    /** Extra cents for places that need a ferry. */
+    public static int islandSurchargeCents(String postcode) {
+        return postcode.startsWith("IS") ? 650 : 0;
+    }
 }

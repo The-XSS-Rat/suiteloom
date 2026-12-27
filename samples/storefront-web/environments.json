@@ -1,0 +1,5 @@
+{
+  "test": { "baseUrl": "http://localhost:4400", "startServer": true },
+  "integration": { "baseUrl": "https://shop.integration.example.test", "startServer": false },
+  "acceptance": { "baseUrl": "https://shop.acceptance.example.test", "startServer": false }
+}

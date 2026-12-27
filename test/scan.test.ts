@@ -21,11 +21,28 @@ test("agrees with pytest about the Python sample project", async () => {
   const byFile = Object.groupBy(result.tests, (t) => t.file);
   const cases = (file: string) => byFile[file]?.map((t) => t.cases);
 
-  // `pytest --collect-only` reports 18, 4 and 10 cases. The null is a list built at run time, with 4 entries.
-  expect(cases("tests/unit/test_loans.py")).toEqual([1, 3, 1, 2, 1, 1, 1, 1, 1, 4, 1, 1]);
-  expect(cases("tests/unit/test_holds.py")).toEqual([1, 1, 1, 1]);
-  expect(cases("tests/integration/test_catalogue_import.py")).toEqual([1, 1, null, 4]);
-  expect(result.tests.filter((t) => t.skipped)).toHaveLength(2);
+  // Compared with `pytest --collect-only`. A null is a list built at run time.
+  // pytest skips test_fax_notices.py as a whole, because a module it imports no longer exists.
+  expect(Object.fromEntries(Object.keys(byFile).map((file) => [file, cases(file)]))).toEqual({
+    "tests/api/test_loans_api.py": [1, 3, 1, 1, 1, 1],
+    "tests/integration/test_catalogue_import.py": [1, 1, null, 4],
+    "tests/integration/test_loan_limits.py": [1],
+    "tests/integration/test_store.py": [1, 1],
+    "tests/misc/test_stuff.py": [1, 1, 1, 1, 1, 1],
+    "tests/regression/test_bug_1123.py": [1, 1],
+    "tests/test_fax_notices.py": [1, 1, 1],
+    "tests/test_loans_old.py": [1, 1, 1, 1, 1, 1, 1],
+    "tests/unit/test_holds.py": [1, 1, 1, 1],
+    "tests/unit/test_loans.py": [1, 3, 1, 2, 1, 1, 1, 1, 1, 4, 1, 1],
+    "tests/unit/test_loans_copy.py": [1, 1, 1, 1, 1],
+  });
+  expect(result.tests.filter((t) => t.skipped).map((t) => t.name)).toEqual([
+    "test_bug_1123_negative",
+    "test_renew",
+    "test_renew_twice",
+    "test_uncollected_hold_expires_after_a_week",
+    "test_first_day_late_is_free",
+  ]);
   expect(result.problems).toEqual([]);
 });
 

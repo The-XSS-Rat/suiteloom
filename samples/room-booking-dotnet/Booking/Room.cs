@@ -14,6 +14,10 @@ public class Room(string number, int beds, decimal nightlyRate)
     public string Number { get; } = number;
     public int Beds { get; } = beds;
 
+    public IReadOnlyList<Stay> Stays => _stays;
+
+    public bool IsFree(Stay stay) => !_stays.Any(stay.Overlaps);
+
     public decimal Book(Stay stay, int guests)
     {
         if (stay.Nights < 1) throw new ArgumentException("A stay is at least one night");
