@@ -1,0 +1,8 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "smoke: the few checks that must pass before anything else",
+    "fines: money owed by members",
+    "integration: reads or writes files",
+]
